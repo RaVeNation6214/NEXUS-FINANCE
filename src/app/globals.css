@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --nexus-bg: #080c14;
+  --nexus-surface: #0d1526;
+  --nexus-card: #111827;
+  --nexus-border: #1e2d45;
+  --nexus-primary: #00d4ff;
+  --nexus-secondary: #7c3aed;
+  --nexus-up: #00ff88;
+  --nexus-down: #ff3366;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--nexus-bg);
+  color: #e2e8f0;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--nexus-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--nexus-border);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #263550;
+}
+
+/* Custom styles */
+.nexus-card {
+  @apply bg-nexus-card border border-nexus-border rounded-2xl;
+}
+
+.nexus-card-glow {
+  @apply bg-nexus-card border border-nexus-primary/20 rounded-2xl shadow-lg shadow-nexus-primary/5;
+}
+
+.nexus-badge-up {
+  @apply text-nexus-up bg-nexus-up/10 border border-nexus-up/20 px-2 py-0.5 rounded-full text-xs font-medium;
+}
+
+.nexus-badge-down {
+  @apply text-nexus-down bg-nexus-down/10 border border-nexus-down/20 px-2 py-0.5 rounded-full text-xs font-medium;
+}
+
+.gradient-text {
+  @apply bg-gradient-to-r from-nexus-primary to-nexus-secondary bg-clip-text text-transparent;
+}
+
+/* Chart tooltip */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: var(--nexus-card) !important;
+  border: 1px solid var(--nexus-border) !important;
+  border-radius: 12px !important;
+  color: #e2e8f0 !important;
+}
+
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: var(--nexus-border) !important;
+  stroke-opacity: 0.5;
+}
+
+/* Code editor */
+.code-editor {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  background: var(--nexus-bg);
+  color: #e2e8f0;
+  border: 1px solid var(--nexus-border);
+  border-radius: 12px;
+  padding: 16px;
+  resize: none;
+  width: 100%;
+  outline: none;
+}
+
+.code-editor:focus {
+  border-color: var(--nexus-primary);
+  box-shadow: 0 0 0 1px var(--nexus-primary)33;
+}
+
+/* Animations */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--nexus-card) 25%, var(--nexus-border) 50%, var(--nexus-card) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+/* Number animations */
+.number-up {
+  animation: flashGreen 0.5s ease;
+}
+
+.number-down {
+  animation: flashRed 0.5s ease;
+}
+
+@keyframes flashGreen {
+  0%, 100% { color: inherit; }
+  50% { color: var(--nexus-up); }
+}
+
+@keyframes flashRed {
+  0%, 100% { color: inherit; }
+  50% { color: var(--nexus-down); }
+}
